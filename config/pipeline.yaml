@@ -1,0 +1,55 @@
+paths:
+  input_csv: data/generated/airline_reviews_sample.csv
+  output_dir: outputs/airline_pipeline_run
+  figures_dir: figures
+  tables_dir: tables
+  models_dir: models
+  logs_dir: logs
+
+data:
+  target_col_canonical: recommended
+  review_text_col_canonical: review_text
+  review_date_col_canonical: review_date
+  random_state: 42
+  test_size: 0.2
+  min_text_df: 3
+  max_text_features: 20000
+  svd_components: 300
+  contradiction_high_rating_threshold: 8.0
+  contradiction_low_rating_threshold: 3.0
+
+model:
+  logistic_c_values: [0.1, 1.0, 5.0]
+  rf_estimators: [200, 400]
+  rf_depths: [null, 10, 20]
+  cv_folds_numeric: 5
+  cv_folds_text: 3
+  enable_temporal_robustness: true
+  temporal_train_fraction: 0.8
+
+sentiment:
+  use_transformer: false
+  transformer_model_name: distilbert-base-uncased-finetuned-sst-2-english
+  ambiguous_sample_size: 10
+
+schema:
+  candidates:
+    airline_name: ["airline_name", "airline", "airline name"]
+    overall_rating: ["overall_rating", "overall rating"]
+    review_title: ["review_title", "review title"]
+    review_text: ["review", "review_text", "detailed_review", "text"]
+    review_date: ["review_date", "review date"]
+    verified: ["verified", "is_verified", "if_the_review_was_verified"]
+    aircraft: ["aircraft", "type_of_aircraft", "type of aircraft"]
+    type_of_traveller: ["type_of_traveller", "type of traveller", "traveller_type"]
+    seat_type: ["seat_type", "seat type"]
+    route: ["route", "travel_route_taken", "travel route taken"]
+    date_flown: ["date_flown", "date flown"]
+    seat_comfort: ["seat_comfort", "seat comfort"]
+    cabin_staff_service: ["cabin_staff_service", "cabin staff service"]
+    food_beverages: ["food_beverages", "food_and_beverages", "food & beverages"]
+    ground_service: ["ground_service", "ground service"]
+    inflight_entertainment: ["inflight_entertainment", "inflight entertainment"]
+    wifi_connectivity: ["wifi_connectivity", "wifi & connectivity"]
+    value_for_money: ["value_for_money", "value for money"]
+    recommended: ["recommended", "recommender", "recommend"]
