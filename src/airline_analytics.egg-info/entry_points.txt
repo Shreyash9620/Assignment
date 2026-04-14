@@ -1,2 +1,0 @@
-[console_scripts]
-airline-analytics = airline_analytics.cli:main
